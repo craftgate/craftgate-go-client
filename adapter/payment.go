@@ -3,6 +3,7 @@ package adapter
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/base64"
 	"encoding/hex"
 	"fmt"
@@ -751,6 +752,10 @@ func (api *Payment) RetrieveCardFromIvr(ctx context.Context, request RetrieveCar
 
 func (c *Payment) Is3DSecureCallbackVerified(threeDSecureCallbackKey string, params map[string]string) bool {
 	hash := params["hash"]
+	if threeDSecureCallbackKey == "" || hash == "" {
+		return false
+	}
+
 	hashString := strings.Join([]string{threeDSecureCallbackKey,
 		params["status"],
 		params["completeStatus"],
@@ -764,5 +769,6 @@ func (c *Payment) Is3DSecureCallbackVerified(threeDSecureCallbackKey string, par
 	hasher.Write([]byte(hashString))
 
 	hashed := hex.EncodeToString(hasher.Sum(nil))
-	return hash == hashed
+	// Constant time comparison so the hash cannot be guessed by measuring response times.
+	return subtle.ConstantTimeCompare([]byte(hashed), []byte(hash)) == 1
 }
