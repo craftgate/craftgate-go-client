@@ -3,6 +3,7 @@ package adapter
 import (
 	"context"
 	"crypto/sha256"
+	"crypto/subtle"
 	"encoding/base64"
 	"encoding/hex"
 	"fmt"
@@ -571,51 +572,6 @@ func (api *Payment) SearchStoredCards(ctx context.Context, request SearchStoredC
 	return response.Data, nil
 }
 
-func (api *Payment) UpdatePaymentTransaction(ctx context.Context, id int64, request UpdatePaymentTransactionRequest) (*PaymentTransactionResponse, error) {
-	newRequest, err := api.Client.NewRequest(ctx, http.MethodPut, fmt.Sprintf("/payment/v1/payment-transactions/%d", id), request)
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Response[PaymentTransactionResponse]{}
-	err = api.Client.Do(ctx, newRequest, response)
-	if err != nil {
-		return nil, err
-	}
-
-	return response.Data, nil
-}
-
-func (api *Payment) ApprovePaymentTransactions(ctx context.Context, request PaymentTransactionsApprovalRequest) (*DataResponse[PaymentTransactionsApprovalResponse], error) {
-	newRequest, err := api.Client.NewRequest(ctx, http.MethodPost, "/payment/v1/payment-transactions/approve", request)
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Response[DataResponse[PaymentTransactionsApprovalResponse]]{}
-	err = api.Client.Do(ctx, newRequest, response)
-	if err != nil {
-		return nil, err
-	}
-
-	return response.Data, nil
-}
-
-func (api *Payment) DisapprovePaymentTransactions(ctx context.Context, request PaymentTransactionsApprovalRequest) (*DataResponse[PaymentTransactionsApprovalResponse], error) {
-	newRequest, err := api.Client.NewRequest(ctx, http.MethodPost, "/payment/v1/payment-transactions/disapprove", request)
-	if err != nil {
-		return nil, err
-	}
-
-	response := &Response[DataResponse[PaymentTransactionsApprovalResponse]]{}
-	err = api.Client.Do(ctx, newRequest, response)
-	if err != nil {
-		return nil, err
-	}
-
-	return response.Data, nil
-}
-
 func (api *Payment) RetrieveBnplOffers(ctx context.Context, request BnplPaymentOfferRequest) (*BnplPaymentOfferResponse, error) {
 	newRequest, err := api.Client.NewRequest(ctx, http.MethodPost, "/payment/v1/bnpl-payments/offers", request)
 	if err != nil {
@@ -796,6 +752,10 @@ func (api *Payment) RetrieveCardFromIvr(ctx context.Context, request RetrieveCar
 
 func (c *Payment) Is3DSecureCallbackVerified(threeDSecureCallbackKey string, params map[string]string) bool {
 	hash := params["hash"]
+	if threeDSecureCallbackKey == "" || hash == "" {
+		return false
+	}
+
 	hashString := strings.Join([]string{threeDSecureCallbackKey,
 		params["status"],
 		params["completeStatus"],
@@ -809,5 +769,6 @@ func (c *Payment) Is3DSecureCallbackVerified(threeDSecureCallbackKey string, par
 	hasher.Write([]byte(hashString))
 
 	hashed := hex.EncodeToString(hasher.Sum(nil))
-	return hash == hashed
+	// Constant time comparison so the hash cannot be guessed by measuring response times.
+	return subtle.ConstantTimeCompare([]byte(hashed), []byte(hash)) == 1
 }
