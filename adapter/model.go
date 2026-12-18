@@ -312,6 +312,9 @@ const (
     PaymentMethod_CECABANK_BIZUM              PaymentMethod = "CECABANK_BIZUM"
     PaymentMethod_PAYLANDS_BIZUM              PaymentMethod = "PAYLANDS_BIZUM"
     PaymentMethod_ISBANK_IDEAL                PaymentMethod = "ISBANK_IDEAL"
+    PaymentMethod_KARACA_FINANS               PaymentMethod = "KARACA_FINANS"
+    PaymentMethod_ISPAY_POS_APM               PaymentMethod = "ISPAY_POS_APM"
+    PaymentMethod_PAYGURU                     PaymentMethod = "PAYGURU"
 )
 
 // card type declaration
