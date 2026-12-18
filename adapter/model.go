@@ -345,7 +345,7 @@ const (
     LoyaltyType_EXTRA_POINTS           LoyaltyType = "EXTRA_POINTS"
     LoyaltyType_GAINING_MINUTES        LoyaltyType = "GAINING_MINUTES"
     LoyaltyType_POSTPONING_STATEMENT   LoyaltyType = "POSTPONING_STATEMENT"
-    LoyaltyType_POSTPONING_PAYMENT     LoyaltyType = "POSTPONING_STATEMENT"
+    LoyaltyType_POSTPONING_PAYMENT     LoyaltyType = "POSTPONING_PAYMENT"
 )
 
 // multi payment status declaration
