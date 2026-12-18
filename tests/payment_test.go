@@ -1576,6 +1576,54 @@ func TestPayment_InitTomFinanceBnplPayment(t *testing.T) {
 	}
 }
 
+func TestPayment_InitCompayBnplPayment(t *testing.T) {
+	request := adapter.InitBnplPaymentRequest{
+		ApmType:        adapter.ApmType_COMPAY_BNPL,
+		Price:          100,
+		PaidPrice:      100,
+		PaymentType:    adapter.PaymentType_APM,
+		Currency:       adapter.Currency_TRY,
+		ApmOrderId:     "myUniqueApmOrderId",
+		PaymentGroup:   adapter.PaymentGroup_PRODUCT,
+		ConversationId: "conversationId",
+		ExternalId:     "externalId",
+		CallbackUrl:    "https://www.your-website.com/callback",
+		Items: []adapter.PaymentItem{
+			{
+				Name:       "Item 1",
+				Price:      100,
+				ExternalId: "externalId",
+			},
+		},
+		AdditionalParams: map[string]string{
+			"buyerName":        "John Doe",
+			"buyerPhoneNumber": "5551112233",
+		},
+		CartItems: []adapter.BnplPaymentCartItem{
+			{
+				Id:        "26020874",
+				Name:      "Test Item 1",
+				BrandName: "26010303",
+				Type:      adapter.BnplCartItemType_OTHER,
+				UnitPrice: 100,
+				Quantity:  1,
+			},
+		},
+	}
+	res, err := paymentClient.Payment.InitBnplPayment(context.Background(), request)
+	_, _ = spew.Printf("%#v\n", res)
+
+	if err != nil {
+		t.Fatalf("Error %s", err)
+	}
+	if res.PaymentStatus != adapter.PaymentStatus_WAITING {
+		t.Errorf("expected paymentStatus WAITING, got %s", res.PaymentStatus)
+	}
+	if res.AdditionalAction != adapter.ApmAdditionalAction_WAIT_FOR_WEBHOOK {
+		t.Errorf("expected additionalAction WAIT_FOR_WEBHOOK, got %s", res.AdditionalAction)
+	}
+}
+
 func TestPayment_BnplLimitInquiryInit(t *testing.T) {
 	request := adapter.BnplLimitInquiryRequest{
 		ApmType: adapter.ApmType_ZIP,
