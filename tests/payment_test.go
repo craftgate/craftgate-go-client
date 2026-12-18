@@ -930,6 +930,94 @@ func TestPayment_InitMbwayApmPayment(t *testing.T) {
 	}
 }
 
+func TestPayment_InitCecabankBizumApmPayment(t *testing.T) {
+	request := adapter.InitApmPaymentRequest{
+		ApmType:        adapter.ApmType_CECABANK_BIZUM,
+		Price:          1,
+		PaidPrice:      1,
+		Currency:       adapter.Currency_EUR,
+		PaymentGroup:   adapter.PaymentGroup_LISTING_OR_SUBSCRIPTION,
+		ConversationId: "foo-bar",
+		Items: []adapter.PaymentItem{
+			{
+				Name:  "Item 1",
+				Price: 0.6,
+			},
+			{
+				Name:  "Item 2",
+				Price: 0.4,
+			},
+		},
+		AdditionalParams: map[string]string{
+			"buyerPhoneNumber": "34700000000",
+		},
+	}
+	res, err := paymentClient.Payment.InitApmPayment(context.Background(), request)
+	_, _ = spew.Printf("%#v\n", res)
+
+	if err != nil {
+		t.Errorf("Error %s", err)
+	}
+}
+
+func TestPayment_InitPaylandsBizumApmPayment(t *testing.T) {
+	request := adapter.InitApmPaymentRequest{
+		ApmType:        adapter.ApmType_PAYLANDS_BIZUM,
+		Price:          1,
+		PaidPrice:      1,
+		Currency:       adapter.Currency_EUR,
+		PaymentGroup:   adapter.PaymentGroup_LISTING_OR_SUBSCRIPTION,
+		ConversationId: "foo-bar",
+		Items: []adapter.PaymentItem{
+			{
+				Name:  "Item 1",
+				Price: 0.6,
+			},
+			{
+				Name:  "Item 2",
+				Price: 0.4,
+			},
+		},
+		AdditionalParams: map[string]string{
+			"buyerPhoneNumber": "34700000000",
+		},
+	}
+	res, err := paymentClient.Payment.InitApmPayment(context.Background(), request)
+	_, _ = spew.Printf("%#v\n", res)
+
+	if err != nil {
+		t.Errorf("Error %s", err)
+	}
+}
+
+func TestPayment_InitIsbankIdealApmPayment(t *testing.T) {
+	request := adapter.InitApmPaymentRequest{
+		ApmType:        adapter.ApmType_ISBANK_IDEAL,
+		Price:          1,
+		PaidPrice:      1,
+		Currency:       adapter.Currency_EUR,
+		PaymentGroup:   adapter.PaymentGroup_LISTING_OR_SUBSCRIPTION,
+		ConversationId: "foo-bar",
+		CallbackUrl:    "https://www.your-website.com/craftgate-apm-callback",
+		Items: []adapter.PaymentItem{
+			{
+				Name:  "Item 1",
+				Price: 0.6,
+			},
+			{
+				Name:  "Item 2",
+				Price: 0.4,
+			},
+		},
+	}
+	res, err := paymentClient.Payment.InitApmPayment(context.Background(), request)
+	_, _ = spew.Printf("%#v\n", res)
+
+	if err != nil {
+		t.Errorf("Error %s", err)
+	}
+}
+
 func TestPayment_InitPaycellDCBApmPayment(t *testing.T) {
 	request := adapter.InitApmPaymentRequest{
 		ApmType:        adapter.ApmType_PAYCELL_DCB,

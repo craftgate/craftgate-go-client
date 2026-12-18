@@ -136,6 +136,11 @@ const (
     ApmType_FUND_TRANSFER          ApmType = "FUND_TRANSFER"
     ApmType_CASH_ON_DELIVERY       ApmType = "CASH_ON_DELIVERY"
     ApmType_KARACA_FINANS          ApmType = "KARACA_FINANS"
+    ApmType_PAYGURU                ApmType = "PAYGURU"
+    ApmType_COMPAY_BNPL            ApmType = "COMPAY_BNPL"
+    ApmType_CECABANK_BIZUM         ApmType = "CECABANK_BIZUM"
+    ApmType_PAYLANDS_BIZUM         ApmType = "PAYLANDS_BIZUM"
+    ApmType_ISBANK_IDEAL           ApmType = "ISBANK_IDEAL"
 )
 
 // card provider declaration
@@ -191,6 +196,13 @@ const (
     PaymentProvider_BKM_EXPRESS                 PaymentProvider = "BKM_EXPRESS"
     PaymentProvider_ALBARAKA                    PaymentProvider = "ALBARAKA"
     PaymentProvider_OFFLINE                     PaymentProvider = "OFFLINE"
+    PaymentProvider_KARACA_FINANS               PaymentProvider = "KARACA_FINANS"
+    PaymentProvider_VODAFONE_DCB                PaymentProvider = "VODAFONE_DCB"
+    PaymentProvider_PAYGURU                     PaymentProvider = "PAYGURU"
+    PaymentProvider_COMPAY_BNPL                 PaymentProvider = "COMPAY_BNPL"
+    PaymentProvider_CECABANK_BIZUM              PaymentProvider = "CECABANK_BIZUM"
+    PaymentProvider_PAYLANDS_BIZUM              PaymentProvider = "PAYLANDS_BIZUM"
+    PaymentProvider_ISBANK_IDEAL                PaymentProvider = "ISBANK_IDEAL"
 )
 
 // pos apm payment provider declaration
@@ -297,6 +309,9 @@ const (
     PaymentMethod_IWALLET                     PaymentMethod = "IWALLET"
     PaymentMethod_PAPEL                       PaymentMethod = "PAPEL"
     PaymentMethod_BKM_EXPRESS                 PaymentMethod = "BKM_EXPRESS"
+    PaymentMethod_CECABANK_BIZUM              PaymentMethod = "CECABANK_BIZUM"
+    PaymentMethod_PAYLANDS_BIZUM              PaymentMethod = "PAYLANDS_BIZUM"
+    PaymentMethod_ISBANK_IDEAL                PaymentMethod = "ISBANK_IDEAL"
 )
 
 // card type declaration
