@@ -233,7 +233,12 @@ func (c *Client) newRequest(ctx context.Context, method, urlStr string, body int
 
 	authorizationRequestBody := c.extractRequestBodyForAuthorization(body, method, req)
 	randomStr := GenerateRandomString()
-	hashStr := GenerateHash(req.URL.String(), c.apiKey, c.secretKey, randomStr, authorizationRequestBody)
+	// Sign the decoded URL, as the other Craftgate clients do.
+	decodedURL, err := url.QueryUnescape(req.URL.String())
+	if err != nil {
+		return nil, err
+	}
+	hashStr := GenerateHash(decodedURL, c.apiKey, c.secretKey, randomStr, authorizationRequestBody)
 
 	req.Header.Set(ApiKeyHeaderName, c.apiKey)
 	req.Header.Set(RandomHeaderName, randomStr)
@@ -363,6 +368,7 @@ func QueryParams(req interface{}) (string, error) {
 	}
 	encoded := queryParams.Encode()
 	encoded = strings.ReplaceAll(encoded, "%3A", ":")
+	encoded = strings.ReplaceAll(encoded, "+", "%20")
 	return encoded, nil
 }
 
