@@ -83,7 +83,6 @@ const (
     PaymentType_WALLET_PAYMENT           PaymentType = "WALLET_PAYMENT"
     PaymentType_CARD_AND_WALLET_PAYMENT  PaymentType = "CARD_AND_WALLET_PAYMENT"
     PaymentType_DEPOSIT_PAYMENT          PaymentType = "DEPOSIT_PAYMENT"
-    PaymentType_HEPSIPAY_DEPOSIT_PAYMENT PaymentType = "HEPSIPAY_DEPOSIT_PAYMENT"
     PaymentType_BANK_TRANSFER            PaymentType = "BANK_TRANSFER"
     PaymentType_APM                      PaymentType = "APM"
 )
@@ -119,9 +118,6 @@ const (
     ApmType_ALIPAY                 ApmType = "ALIPAY"
     ApmType_APPLEPAY               ApmType = "APPLEPAY"
     ApmType_GOOGLEPAY              ApmType = "GOOGLEPAY"
-    ApmType_HEPSIPAY_FINANCE       ApmType = "HEPSIPAY_FINANCE"
-    ApmType_HEPSIPAY_WALLET        ApmType = "HEPSIPAY_WALLET"
-    ApmType_HEPSIPAY_SHOPPING_LOAN ApmType = "HEPSIPAY_SHOPPING_LOAN"
     ApmType_ZIP                    ApmType = "ZIP"
     ApmType_CHIPPIN                ApmType = "CHIPPIN"
     ApmType_ISPAY                  ApmType = "ISPAY"
@@ -136,6 +132,11 @@ const (
     ApmType_FUND_TRANSFER          ApmType = "FUND_TRANSFER"
     ApmType_CASH_ON_DELIVERY       ApmType = "CASH_ON_DELIVERY"
     ApmType_KARACA_FINANS          ApmType = "KARACA_FINANS"
+    ApmType_PAYGURU                ApmType = "PAYGURU"
+    ApmType_COMPAY_BNPL            ApmType = "COMPAY_BNPL"
+    ApmType_CECABANK_BIZUM         ApmType = "CECABANK_BIZUM"
+    ApmType_PAYLANDS_BIZUM         ApmType = "PAYLANDS_BIZUM"
+    ApmType_ISBANK_IDEAL           ApmType = "ISBANK_IDEAL"
 )
 
 // card provider declaration
@@ -167,7 +168,6 @@ const (
     PaymentProvider_AFTERPAY                    PaymentProvider = "AFTERPAY"
     PaymentProvider_APPLEPAY                    PaymentProvider = "APPLEPAY"
     PaymentProvider_GOOGLEPAY                   PaymentProvider = "GOOGLEPAY"
-    PaymentProvider_HEPSIPAY                    PaymentProvider = "HEPSIPAY"
     PaymentProvider_STRIPE                      PaymentProvider = "STRIPE"
     PaymentProvider_KASPI                       PaymentProvider = "KASPI"
     PaymentProvider_INSTANT_TRANSFER            PaymentProvider = "INSTANT_TRANSFER"
@@ -191,6 +191,13 @@ const (
     PaymentProvider_BKM_EXPRESS                 PaymentProvider = "BKM_EXPRESS"
     PaymentProvider_ALBARAKA                    PaymentProvider = "ALBARAKA"
     PaymentProvider_OFFLINE                     PaymentProvider = "OFFLINE"
+    PaymentProvider_KARACA_FINANS               PaymentProvider = "KARACA_FINANS"
+    PaymentProvider_VODAFONE_DCB                PaymentProvider = "VODAFONE_DCB"
+    PaymentProvider_PAYGURU                     PaymentProvider = "PAYGURU"
+    PaymentProvider_COMPAY_BNPL                 PaymentProvider = "COMPAY_BNPL"
+    PaymentProvider_CECABANK_BIZUM              PaymentProvider = "CECABANK_BIZUM"
+    PaymentProvider_PAYLANDS_BIZUM              PaymentProvider = "PAYLANDS_BIZUM"
+    PaymentProvider_ISBANK_IDEAL                PaymentProvider = "ISBANK_IDEAL"
 )
 
 // pos apm payment provider declaration
@@ -215,7 +222,6 @@ const (
     PaymentSource_API           PaymentSource = "API"
     PaymentSource_CHECKOUT_FORM PaymentSource = "CHECKOUT_FORM"
     PaymentSource_PAY_BY_LINK   PaymentSource = "PAY_BY_LINK"
-    PaymentSource_HEPSIPAY      PaymentSource = "HEPSIPAY"
     PaymentSource_JUZDAN        PaymentSource = "JUZDAN"
     PaymentSource_MONO          PaymentSource = "MONO"
 )
@@ -272,7 +278,6 @@ const (
     PaymentMethod_AFTERPAY                    PaymentMethod = "AFTERPAY"
     PaymentMethod_INSTANT_TRANSFER            PaymentMethod = "INSTANT_TRANSFER"
     PaymentMethod_STRIPE                      PaymentMethod = "STRIPE"
-    PaymentMethod_HEPSIPAY                    PaymentMethod = "HEPSIPAY"
     PaymentMethod_GARANTI_PAY                 PaymentMethod = "GARANTI_PAY"
     PaymentMethod_JUZDAN                      PaymentMethod = "JUZDAN"
     PaymentMethod_YKB_WORLD_PAY               PaymentMethod = "YKB_WORLD_PAY"
@@ -297,6 +302,12 @@ const (
     PaymentMethod_IWALLET                     PaymentMethod = "IWALLET"
     PaymentMethod_PAPEL                       PaymentMethod = "PAPEL"
     PaymentMethod_BKM_EXPRESS                 PaymentMethod = "BKM_EXPRESS"
+    PaymentMethod_CECABANK_BIZUM              PaymentMethod = "CECABANK_BIZUM"
+    PaymentMethod_PAYLANDS_BIZUM              PaymentMethod = "PAYLANDS_BIZUM"
+    PaymentMethod_ISBANK_IDEAL                PaymentMethod = "ISBANK_IDEAL"
+    PaymentMethod_KARACA_FINANS               PaymentMethod = "KARACA_FINANS"
+    PaymentMethod_ISPAY_POS_APM               PaymentMethod = "ISPAY_POS_APM"
+    PaymentMethod_PAYGURU                     PaymentMethod = "PAYGURU"
 )
 
 // card type declaration
@@ -334,7 +345,7 @@ const (
     LoyaltyType_EXTRA_POINTS           LoyaltyType = "EXTRA_POINTS"
     LoyaltyType_GAINING_MINUTES        LoyaltyType = "GAINING_MINUTES"
     LoyaltyType_POSTPONING_STATEMENT   LoyaltyType = "POSTPONING_STATEMENT"
-    LoyaltyType_POSTPONING_PAYMENT     LoyaltyType = "POSTPONING_STATEMENT"
+    LoyaltyType_POSTPONING_PAYMENT     LoyaltyType = "POSTPONING_PAYMENT"
 )
 
 // multi payment status declaration
